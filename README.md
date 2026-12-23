@@ -82,9 +82,8 @@ stays on: its timers run the checks, and it starts Python for the ML.
 | Website | Vercel | Root directory: `frontend` |
 
 Set these on the backend host: `MONGO_URI`, `JWT_SECRET`, `CLIENT_ORIGIN` (the
-address of the website, without a slash at the end) and `TRUST_PROXY=1`. Set
-`VITE_API_URL` on Vercel to the backend address followed by `/api`, then deploy
-again, because Vite reads it while building.
+address of the website; separate several with commas) and `TRUST_PROXY=1`. Set
+`VITE_API_URL` on Vercel to the backend address, then deploy again, because Vite reads it while building.
 
 A free server that sleeps also stops the checks. Run only one backend per
 database, or every website is checked twice.

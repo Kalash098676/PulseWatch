@@ -1,4 +1,6 @@
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { toApiUrl } from '../utils/apiUrl.js';
+
+export const API_URL = toApiUrl(import.meta.env.VITE_API_URL || 'http://localhost:5000');
 const TOKEN_KEY = 'pulsewatch_token';
 
 export const tokenStore = {

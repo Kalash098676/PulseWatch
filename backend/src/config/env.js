@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { fileURLToPath } from 'node:url';
+import { parseOrigins } from '../utils/origins.js';
 
 // Every setting is read here once, so a missing value stops the server at
 // startup with a clear message instead of failing later during a request.
@@ -26,7 +27,8 @@ export const env = {
   // Number of reverse proxies in front of the app, so req.ip is the real visitor.
   trustProxy: Number(process.env.TRUST_PROXY) || 0,
   mongoUri: required('MONGO_URI'),
-  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  // The websites that may use this API.
+  clientOrigins: parseOrigins(process.env.CLIENT_ORIGIN || 'http://localhost:5173'),
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
 };

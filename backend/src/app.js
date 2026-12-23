@@ -11,7 +11,7 @@ export const app = express();
 
 app.disable('x-powered-by');
 app.set('trust proxy', env.trustProxy);
-app.use(cors({ origin: env.clientOrigin }));
+app.use(cors({ origin: env.clientOrigins }));
 app.use(express.json({ limit: '20kb' }));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
