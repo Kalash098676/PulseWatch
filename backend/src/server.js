@@ -2,6 +2,7 @@ import { app } from './app.js';
 import { connectDatabase } from './config/database.js';
 import { env } from './config/env.js';
 import { startDemo } from './services/demo.js';
+import { startKeepAwake } from './services/keepAwake.js';
 import { startAllMonitors } from './services/scheduler.js';
 
 try {
@@ -20,4 +21,5 @@ app.listen(env.port, async (err) => {
   console.log(`API running at http://localhost:${env.port}`);
   await startAllMonitors();
   await startDemo(); // after listen, because the demo checks this same server
+  startKeepAwake(env.publicUrl);
 });

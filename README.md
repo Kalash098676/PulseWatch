@@ -6,8 +6,8 @@ A website uptime monitor with public status pages and ML anomaly detection.
 
 **Live: [pulse-watch-black.vercel.app](https://pulse-watch-black.vercel.app)** · try the [simulator](https://pulse-watch-black.vercel.app/simulator), no account needed
 
-The live backend runs on a free server that sleeps when nobody visits, so the
-first page can take about a minute to show data.
+The live backend runs on a free server and visits itself every 10 minutes to stay
+awake. After a restart the first page can still take about a minute to show data.
 
 ![Homepage](docs/screenshots/home.png)
 
@@ -123,7 +123,9 @@ address of the website; separate several with commas) and `TRUST_PROXY=1`. Set
 For email alerts, also set `BREVO_API_KEY` and `EMAIL_FROM` (a sender address
 confirmed at Brevo). Without them, alerts appear on the dashboard only.
 
-A free server that sleeps also stops the checks. Run only one backend per
+A server that sleeps also stops the checks. On Render the backend prevents this with a
+request to its own public address every 10 minutes, which uses nearly all of the 750
+free hours a month, so run only one free service. Run only one backend per
 database, or every website is checked twice.
 
 ## How a check works
@@ -156,6 +158,17 @@ Results on **synthetic** labelled data (`python evaluate.py`, full table in `ml/
 The simple baseline has better precision and fewer false alarms. The forest finds more checks that are only
 slow for that time of day. Using both finds the most anomalies but raises the most false alarms on single checks,
 which is why one unusual check is never enough for an alert. These numbers describe simulated sites, not real traffic.
+
+### Comparison on real checks
+
+```
+cd backend
+npm run compare-models
+```
+
+This replays the live app's own checks through both models and writes `ml/results-real.md`. The labels are the
+owner's answers: alerts marked "Real problem" or "False alarm". It shows no scores before 14 days of checks, and no
+precision before 10 answered alerts. Run it within 30 days, because older checks are deleted.
 
 ## Limits
 

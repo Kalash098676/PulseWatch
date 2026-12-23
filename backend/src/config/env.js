@@ -32,6 +32,8 @@ export const env = {
   clientOrigins,
   // Used for links in emails: the public website if there is one.
   siteUrl: clientOrigins.find((origin) => origin.startsWith('https://')) ?? clientOrigins[0],
+  // Set by Render itself. Used to keep a free service awake.
+  publicUrl: process.env.RENDER_EXTERNAL_URL,
   emailApiKey: process.env.BREVO_API_KEY,
   emailFrom: process.env.EMAIL_FROM,
   jwtSecret: required('JWT_SECRET'),
