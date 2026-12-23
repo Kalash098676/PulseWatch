@@ -1,0 +1,8 @@
+# Only what the Dockerfile copies. Secrets are set at the hosting service.
+*
+!backend/package.json
+!backend/package-lock.json
+!backend/src
+!ml/requirements.txt
+!ml/detector.py
+!ml/models.py
