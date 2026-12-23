@@ -2,7 +2,36 @@
 
 A website uptime monitor with public status pages and ML anomaly detection.
 
+[![Tests](https://github.com/Kalash098676/PulseWatch/actions/workflows/tests.yml/badge.svg)](https://github.com/Kalash098676/PulseWatch/actions/workflows/tests.yml)
+
+**Live: [pulse-watch-black.vercel.app](https://pulse-watch-black.vercel.app)** · try the [simulator](https://pulse-watch-black.vercel.app/simulator), no account needed
+
+The live backend runs on a free server that sleeps when nobody visits, so the
+first page can take about a minute to show data.
+
+![Homepage](docs/screenshots/home.png)
+
 **Stack:** React (Vite), React Router, plain CSS, hand-made SVG charts · Node.js, Express · MongoDB, Mongoose · JWT, bcrypt · Python, scikit-learn
+
+## Screenshots
+
+The dashboard, monitor and status page show generated example data.
+
+**Simulator:** break an online store and watch the outage being detected
+
+![Simulator during an outage](docs/screenshots/simulator.png)
+
+**Dashboard**
+
+![Dashboard with four monitors](docs/screenshots/dashboard.png)
+
+**Monitor details**
+
+![Response time graph with unusual and failed checks](docs/screenshots/monitor.png)
+
+**Public status page**
+
+![Status page with uptime bars](docs/screenshots/status-page.png)
 
 ## Features
 
@@ -10,6 +39,7 @@ A website uptime monitor with public status pages and ML anomaly detection.
 - Incidents open after 3 failed checks in a row and close after 2 good ones
 - Anomaly detection with a rolling baseline and an Isolation Forest
 - In-app alerts that can be marked real or false; false alarms teach the model
+- Optional email when a site goes down or recovers, after the address is confirmed with a code
 - Dashboard with uptime, graphs and history
 - Root cause hints: DNS, timeout, connection, SSL, server error, page error or wrong content
 - Health score from 0 to 100 with a visible calculation: uptime 50, speed 30, stability 20
@@ -66,9 +96,14 @@ Open http://localhost:5173.
 cd backend
 npm test
 
+cd ../frontend
+npm test
+
 cd ../ml
 .venv\Scripts\python -m unittest
 ```
+
+GitHub runs all three on every push and also builds the Docker image.
 
 ## Deploy
 
@@ -84,6 +119,9 @@ stays on: its timers run the checks, and it starts Python for the ML.
 Set these on the backend host: `MONGO_URI`, `JWT_SECRET`, `CLIENT_ORIGIN` (the
 address of the website; separate several with commas) and `TRUST_PROXY=1`. Set
 `VITE_API_URL` on Vercel to the backend address, then deploy again, because Vite reads it while building.
+
+For email alerts, also set `BREVO_API_KEY` and `EMAIL_FROM` (a sender address
+confirmed at Brevo). Without them, alerts appear on the dashboard only.
 
 A free server that sleeps also stops the checks. Run only one backend per
 database, or every website is checked twice.
