@@ -1,0 +1,235 @@
+/* Design tokens: every colour and size used in the app starts here. */
+:root {
+  --bg: #060b18;
+  --surface: rgba(20, 34, 62, 0.55);
+  --border: rgba(125, 180, 220, 0.18);
+  --text: #e8f0fb;
+  --muted: #9db0cc;
+  --accent: #2ef2c0;
+  --accent-2: #38c8ff;
+  --good: #2ef2c0;
+  --warning: #ffb938;
+  --danger: #ff7285;
+  --chart-line: #12a8c4;
+  --chart-anomaly: #c98a12;
+  --chart-failed: #ff5c74;
+  --chart-surface: #0d1730;
+  --on-accent: #04141a;
+  --glow: 0 0 28px rgba(46, 242, 192, 0.28);
+  --radius: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* keeps targets clear of the sticky navbar */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+.container {
+  width: min(1100px, 100% - 2rem);
+  margin: 2.5rem auto;
+}
+
+/* Grid and glow behind every page. The grid fades out towards the bottom. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(46, 242, 192, 0.16), transparent 70%),
+    radial-gradient(900px 600px at 95% 5%, rgba(56, 200, 255, 0.16), transparent 70%);
+}
+
+.backdrop::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(125, 180, 220, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 180, 220, 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: '';
+  mask-image: linear-gradient(#000, transparent 85%);
+}
+
+.backdrop.is-quiet {
+  opacity: 0.5;
+}
+
+/* Layout helpers */
+.container-narrow {
+  width: min(760px, 100% - 2rem);
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
+
+.grid-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.page-header > .min-zero {
+  flex: 1 1 380px;
+}
+
+.page-header p {
+  max-width: 68ch;
+}
+
+.page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.page-title h1 {
+  margin: 0;
+}
+
+.layout-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.row-between > h2,
+.row-between > h3 {
+  margin: 0;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.min-zero {
+  min-width: 0;
+}
+
+.break-word {
+  overflow-wrap: anywhere;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .grid-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layout-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

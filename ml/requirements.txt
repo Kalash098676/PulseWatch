@@ -1,0 +1,2 @@
+# Pinned: newer scikit-learn builds were blocked by Windows Smart App Control.
+scikit-learn==1.7.2

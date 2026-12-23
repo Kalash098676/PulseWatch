@@ -1,0 +1,544 @@
+.page-message {
+  padding: 6rem 1rem;
+  text-align: center;
+}
+
+/* Home */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: clamp(3.5rem, 10vw, 7rem) 1rem 3rem;
+  text-align: center;
+}
+
+.hero h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  text-wrap: balance;
+}
+
+.hero-text {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.hero-live {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.scroll-link {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.scroll-link:hover {
+  color: var(--accent);
+}
+
+.scroll-link span {
+  display: inline-block;
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+.hero-scene {
+  --scene: var(--accent);
+  --scene-2: var(--accent-2);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Fades out at the bottom, so there is no hard edge. */
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.hero-scene.is-alarm {
+  --scene: var(--danger);
+  --scene-2: var(--danger);
+}
+
+.hero-scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Dimmer behind the text, so the headline stays easy to read. */
+  mask-image: radial-gradient(ellipse 40% 42% at 50% 45%, rgba(0, 0, 0, 0.22) 45%, #000);
+}
+
+.hero-light {
+  position: absolute;
+  width: 760px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--light) 26%, transparent), transparent);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.hero-light-left {
+  --light: var(--scene);
+  top: -12%;
+  left: calc(50% - 780px);
+}
+
+.hero-light-right {
+  --light: var(--scene-2);
+  top: 8%;
+  left: calc(50% + 20px);
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+.hero-ring,
+.hero-link,
+.hero-signal {
+  fill: none;
+  stroke: var(--scene);
+  transition: stroke 0.6s;
+}
+
+.hero-ring {
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar 9s linear infinite;
+}
+
+.hero-link {
+  stroke-width: 1;
+  opacity: 0.2;
+}
+
+.hero-signal {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 7 200;
+  stroke-dashoffset: 8;
+  animation: signal 6s linear infinite;
+}
+
+.hero-point {
+  fill: var(--scene);
+  transition: fill 0.6s;
+}
+
+.hero-glow-inner {
+  stop-color: var(--scene);
+  stop-opacity: 0.65;
+}
+
+.hero-glow-outer {
+  stop-color: var(--scene);
+  stop-opacity: 0;
+}
+
+.hero-halo {
+  fill: url(#hero-glow);
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(110px, 60px) scale(1.15);
+  }
+}
+
+@keyframes radar {
+  from {
+    opacity: 0.55;
+    transform: scale(0.12);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes signal {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes sheen {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.glow-text {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent)) 0 0 / 200% 100%;
+  animation: sheen 6s linear infinite;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-title {
+  margin-bottom: 1.25rem;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+.instant-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--good);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.instant-result.is-bad {
+  border-color: var(--danger);
+}
+
+/* Dashboard */
+.monitor-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.7rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.monitor-card.is-down {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+}
+
+.monitor-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+/* Three numbers with their labels */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 1.1rem;
+}
+
+/* Simulator */
+.page-header .heartbeat {
+  width: min(340px, 100%);
+}
+
+.simulator-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.control {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.control .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.control small {
+  text-align: center;
+}
+
+.event-log {
+  max-height: 470px;
+  padding: 0.2rem 0.4rem 0.2rem 0;
+  overflow-y: auto;
+}
+
+.event-log p {
+  overflow-wrap: anywhere;
+}
+
+/* An alert stands out from the smaller steps around it. */
+.event-log .is-alert p {
+  font-weight: 600;
+}
+
+.event-log .is-alert::before {
+  background: var(--dot);
+  box-shadow: 0 0 12px var(--dot);
+}
+
+.event-kind {
+  font-weight: 600;
+}
+
+/* Two controls per row on phones keep the graph close. */
+@media (max-width: 640px) {
+  .simulator-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .control {
+    grid-template-rows: 1fr auto;
+  }
+
+  .control .button {
+    min-width: 0;
+    padding-inline: 0.5rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+}
+
+/* Public status page */
+.banner {
+  --banner-colour: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-color: var(--banner-colour);
+}
+
+.banner-operational {
+  --banner-colour: var(--good);
+  box-shadow: var(--glow);
+}
+
+.banner-degraded {
+  --banner-colour: var(--warning);
+}
+
+.banner-maintenance {
+  --banner-colour: var(--accent-2);
+}
+
+.banner-down {
+  --banner-colour: var(--danger);
+  box-shadow: 0 0 34px rgba(255, 92, 116, 0.25);
+}
+
+.banner h1 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: clamp(1.7rem, 5vw, 2.7rem);
+  line-height: 1.15;
+}
+
+.banner-note {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+/* A large icon with one ring that slowly spreads around it */
+.banner-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border: 2px solid var(--banner-colour);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--banner-colour) 14%, transparent);
+  color: var(--banner-colour);
+}
+
+.banner-icon .icon {
+  width: 44px;
+  height: 44px;
+}
+
+.banner-icon::after {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--banner-colour);
+  border-radius: 50%;
+  opacity: 0;
+  content: '';
+  animation: ring 3s ease-out infinite;
+}
+
+@keyframes ring {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+.services {
+  display: grid;
+  gap: 1rem;
+}
+
+.services h2 {
+  margin: 0;
+}
+
+.service {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.service-uptime {
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+.report-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.report-invite h2 {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .banner {
+    flex-direction: column;
+    gap: 1.25rem;
+    text-align: center;
+  }
+}
+
+/* Login and signup */
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem 5rem;
+}
+
+@media (min-width: 901px) {
+  .auth-page {
+    min-height: calc(100vh - 9rem);
+  }
+}
+
+.auth-card {
+  display: grid;
+  gap: 1.1rem;
+  padding: 2rem;
+}
+
+.auth-card h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.8rem;
+}
+
+.auth-aside {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.auth-aside h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.auth-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2rem;
+}
+
+.auth-points {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-points li {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.auth-points .icon {
+  flex: none;
+  margin-top: 0.25rem;
+  color: var(--accent);
+}
+
+/* One column: the form comes first. */
+@media (max-width: 900px) {
+  .auth-page {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+  }
+}
+
+.auth-footer {
+  text-align: center;
+}
