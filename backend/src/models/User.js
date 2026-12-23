@@ -8,6 +8,12 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true, select: false },
     // Used in the public status page address: /status/:slug
     slug: { type: String, required: true, unique: true },
+    emailAlerts: { type: Boolean, default: false },
+    // Waiting for the code that was sent to the address above.
+    emailCode: {
+      type: { hash: String, expiresAt: Date, attempts: Number, _id: false },
+      select: false,
+    },
   },
   { timestamps: true },
 );

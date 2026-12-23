@@ -13,6 +13,8 @@ function required(name) {
 }
 
 const port = Number(process.env.PORT) || 5000;
+// The websites that may use this API.
+const clientOrigins = parseOrigins(process.env.CLIENT_ORIGIN || 'http://localhost:5173');
 
 const venvPython = process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python';
 const defaultPython = fileURLToPath(
@@ -27,8 +29,11 @@ export const env = {
   // Number of reverse proxies in front of the app, so req.ip is the real visitor.
   trustProxy: Number(process.env.TRUST_PROXY) || 0,
   mongoUri: required('MONGO_URI'),
-  // The websites that may use this API.
-  clientOrigins: parseOrigins(process.env.CLIENT_ORIGIN || 'http://localhost:5173'),
+  clientOrigins,
+  // Used for links in emails: the public website if there is one.
+  siteUrl: clientOrigins.find((origin) => origin.startsWith('https://')) ?? clientOrigins[0],
+  emailApiKey: process.env.BREVO_API_KEY,
+  emailFrom: process.env.EMAIL_FROM,
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
 };

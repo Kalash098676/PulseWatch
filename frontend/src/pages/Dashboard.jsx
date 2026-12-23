@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api/client.js';
 import AlertList from '../components/AlertList.jsx';
+import EmailAlerts from '../components/EmailAlerts.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import MonitorCard from '../components/MonitorCard.jsx';
 import MonitorDialog from '../components/MonitorDialog.jsx';
@@ -186,13 +187,16 @@ export default function Dashboard() {
           )}
         </section>
 
-        <Alerts
-          // Reports offer a choice of monitors, so the list waits for them.
-          data={monitors && alertPoll.data}
-          monitors={monitors}
-          onChange={changeAlerts}
-          onCreateIncident={createIncident}
-        />
+        <div className="stack">
+          <Alerts
+            // Reports offer a choice of monitors, so the list waits for them.
+            data={monitors && alertPoll.data}
+            monitors={monitors}
+            onChange={changeAlerts}
+            onCreateIncident={createIncident}
+          />
+          <EmailAlerts />
+        </div>
       </div>
 
       {adding && <MonitorDialog onClose={() => setAdding(false)} onSaved={showNewMonitor} />}
